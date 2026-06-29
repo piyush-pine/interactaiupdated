@@ -1,485 +1,247 @@
-# InteractAI - AI-Powered Interview Preparation Platform
 
-🚀 **A comprehensive interview preparation platform featuring AI voice interviews, live code challenges, and AI-moderated group discussions.**
+# 🎤💼 Interact.ai: AI-Powered Job Interview Preparation Platform 📊
 
-![InteractAI](https://img.shields.io/badge/InteractAI-AI%20Interview%20Platform-primary?style=for-the-badge)
-![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)
-![Node.js](https://img.shields.io/badge/Node.js-18%2B-green?style=for-the-badge)
-![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge)
+A job interview preparation platform powered by Vapi AI Voice agents. This project allows users to practice interview scenarios with AI-driven voice assistants and receive instant feedback based on their conversations.
 
----
+## 🌐 Live Demo
 
-## 🎯 Project Overview
+Experience the application live: [Interact.ai Interview Platform](https://interview-platform-sand.vercel.app/)
 
-InteractAI is a full-stack interview preparation platform designed to help candidates ace technical interviews through:
+## 🤖 Introduction
 
-- **🎤 AI Voice Interviews** - Real-time mock interviews with instant feedback
-- **💻 Interactive Code Editor** - Multi-language coding challenges with execution
-- **👥 Group Discussion Rooms** - AI-moderated soft skills development
-- **🎯 Job Matching** - AI-powered job compatibility scoring
-- **📊 Performance Analytics** - Detailed progress tracking and insights
-- **🏆 Global Leaderboard** - Compete with candidates worldwide
+Built with Next.js for the user interface and backend logic, Firebase for authentication and data storage, styled with TailwindCSS and using Vapi's voice agents, Interact.ai helps users prepare for job interviews through AI-assisted mock interviews. The platform offers immediate feedback and provides a seamless experience for interview practice.
 
----
+## 📱 Mobile App & Cross-Platform Strategy
 
-## 🏗️ Project Structure
+We are developing a **React Native mobile application** to bring Interact.ai to iOS and Android devices. The mobile app will offer the same core features as the web platform, optimized for on-the-go interview practice.
+
+### Cross-Platform Approach
+- **Framework**: React Native for a single codebase across iOS and Android
+- **State Management**: Redux Toolkit for consistent state across platforms
+- **Backend**: Shared Firebase backend for seamless data sync
+- **Voice Integration**: Vapi AI SDK for mobile voice capabilities
+- **Development**: Expo for faster prototyping and OTA updates
+
+This cross-platform strategy ensures users can:
+- Start practice sessions on desktop and continue on mobile
+- Access interview history and feedback across all devices
+- Practice anytime, anywhere with a consistent user experience
+
+## ✨ Features
+
+- 🎙️ **AI Voice Interviews** - Practice with realistic Vapi AI voice agents
+- 📊 **Instant Feedback** - Receive detailed analysis on your responses
+- 🔐 **Authentication** - Secure login with Firebase (Email/Google)
+- 📈 **Progress Tracking** - Monitor your improvement over time
+- 🎯 **Role-Specific Interviews** - Practice for specific job roles
+- 📱 **Cross-Platform** - Available on Web, iOS, and Android
+- 💾 **History Storage** - Access all your past interviews
+- 🎨 **Modern UI** - Clean, responsive design with TailwindCSS
+
+## 🛠️ Tech Stack
+
+### Web Platform
+- **Frontend**: Next.js 14, React, TailwindCSS
+- **Backend**: Next.js API Routes
+- **Database**: Firebase Firestore
+- **Authentication**: Firebase Auth
+- **AI Voice**: Vapi AI
+- **Hosting**: Vercel
+
+### Mobile Platform (In Development)
+- **Framework**: React Native with Expo
+- **State Management**: Redux Toolkit
+- **Navigation**: React Navigation
+- **Backend**: Firebase (shared with web)
+- **Voice**: Vapi AI SDK
+- **Hosting**: Expo Application Services
+
+## 📂 Project Structure
 
 ```
-hackathon/
-├── client/                 # Next.js Frontend Application
-│   ├── app/              # App Router Pages
-│   ├── components/        # React Components
-│   ├── lib/             # Utility Functions
-│   └── public/          # Static Assets
-├── server/               # Node.js Backend API
-│   ├── src/             # Source Code
-│   │   ├── routes/       # API Routes
-│   │   ├── services/     # External Services
-│   │   └── types/       # TypeScript Types
-│   └── package.json     # Dependencies
-├── piston/               # Self-hosted Code Execution Engine
-│   ├── docker-compose.yml
-│   └── setup_piston.sh
-├── docker-compose.yml     # Main Docker Configuration
-├── deploy.sh            # Deployment Script
-├── start-dev.sh         # Development Startup Script
-└── README.md           # This File
+
+interact-ai/
+├── components/          # Reusable React components
+│   ├── ui/             # UI components
+│   ├── interview/      # Interview-specific components
+│   └── dashboard/      # Dashboard components
+├── pages/
+│   ├── api/            # Next.js API routes
+│   │   ├── auth/       # Authentication endpoints
+│   │   └── interview/  # Interview endpoints
+│   ├── dashboard/      # User dashboard
+│   ├── interview/      # Interview simulation
+│   └── auth/           # Authentication pages
+├── firebase/           # Firebase configuration
+│   ├── config.js       # Firebase setup
+│   ├── auth.js         # Auth methods
+│   └── firestore.js    # Database operations
+├── hooks/              # Custom React hooks
+│   ├── useAuth.js      # Authentication hook
+│   └── useInterview.js # Interview logic hook
+├── utils/              # Utility functions
+├── styles/             # Global styles
+├── public/             # Static assets
+└── mobile/             # React Native mobile app (coming soon)
+├── src/
+├── App.js
+└── app.json
+
 ```
 
----
+## 🚀 Getting Started
 
-## 🚀 Quick Start (For Teammates)
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn
+- Firebase account
+- Vapi AI account
 
-### 1. Prerequisites
+### Installation
 
-Ensure you have the following installed:
-- **Node.js** (v18+)
-- **npm** (v9+)
-- **Docker & Docker Compose**
-- **Git**
+1. **Clone the repository**
+```bash
+git clone https://github.com/yourusername/interact-ai.git
+cd interact-ai
+```
 
-### 2. Clone the Repository
+2. Install dependencies
 
 ```bash
-git clone https://github.com/piyush-pine/Interactai.git
-cd Interactai
-```
-
-### 3. One-Click Development Setup
-
-🎯 **Easiest Method** - Use our automated setup script:
-
-```bash
-chmod +x start-dev.sh
-./start-dev.sh
-```
-
-This script will:
-- ✅ Install dependencies for client and server
-- ✅ Set up environment variables
-- ✅ Start all services automatically
-- ✅ Provide live status updates
-
----
-
-## 🛠️ Manual Setup (Advanced)
-
-### Step 1: Setup Code Execution Engine (Piston)
-
-```bash
-# Navigate to piston folder
-cd piston
-
-# Start Piston service and install language runtimes
-sudo ./setup_piston.sh
-
-# Verify it's running
-curl http://localhost:2000/api/v2/runtimes
-```
-
-**Supported Languages:**
-- Python (3.8, 3.9, 3.10, 3.11)
-- JavaScript (Node.js 16, 18, 20)
-- Java (8, 11, 17)
-- C++ (GCC 9, 11)
-- C (GCC 9, 11)
-- Go (1.19, 1.20)
-- Rust (1.65, 1.68)
-- Ruby (3.0, 3.1)
-- PHP (8.0, 8.1)
-
-### Step 2: Setup Backend Server
-
-```bash
-# Navigate to server folder
-cd server
-
-# Install dependencies
 npm install
-
-# Configure environment
-cp .env.example .env
-
-# Edit .env file with your configuration
-nano .env
+# or
+yarn install
 ```
 
-**Required Environment Variables:**
-```env
-PISTON_API_URL=http://localhost:2000/api/v2
-VAPI_API_KEY=your_vapi_api_key
-ZOOM_API_KEY=your_zoom_api_key
-ZOOM_API_SECRET=your_zoom_api_secret
-FIREBASE_PROJECT_ID=your_firebase_project_id
-```
+3. Set up environment variables
+   Create a .env.local file in the root directory:
 
-```bash
-# Start server in development mode
-npm run dev
-```
-
-### Step 3: Setup Frontend Client
-
-```bash
-# Navigate to client folder
-cd client
-
-# Install dependencies
-npm install
-
-# Configure environment
-cp env.template .env.local
-
-# Edit .env.local with your configuration
-nano .env.local
-```
-
-**Required Environment Variables:**
 ```env
 NEXT_PUBLIC_FIREBASE_API_KEY=your_firebase_api_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_firebase_project_id
-NEXT_PUBLIC_VAPI_PUBLIC_KEY=your_vapi_public_key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth_domain
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+NEXT_PUBLIC_VAPI_API_KEY=your_vapi_api_key
 ```
 
+4. Run the development server
+
 ```bash
-# Start client in development mode
 npm run dev
+# or
+yarn dev
 ```
 
----
+5. Open your browser
+   Visit http://localhost:3000
 
-## 🌐 Access Points
+📱 Mobile App Setup (Coming Soon)
 
-Once all services are running:
-
-- **Frontend Application**: http://localhost:3000
-- **Backend API**: http://localhost:5000
-- **Piston Code Execution**: http://localhost:2000
-- **API Documentation**: http://localhost:5000/api-docs
-
----
-
-## 🧪 Testing & Integration
-
-### Test Code Execution
+The React Native mobile app is currently in development. To run the mobile app locally:
 
 ```bash
-curl -X POST http://localhost:5000/api/codeExecution \
--H "Content-Type: application/json" \
--d '{
-  "language": "python",
-  "code": "print(\"Hello InteractAI!\")"
-}'
-```
-
-### Test API Health
-
-```bash
-# Check server health
-curl http://localhost:5000/health
-
-# Check Piston status
-curl http://localhost:2000/api/v2/runtimes
-```
-
----
-
-## 🚀 Deployment
-
-### Production Deployment
-
-```bash
-# Make deploy script executable
-chmod +x deploy.sh
-
-# Run deployment script
-./deploy.sh
-```
-
-**Deployment Features:**
-- 🐳 Docker containerization
-- 🔄 Zero-downtime deployment
-- 📊 Health checks and monitoring
-- 🗂️ Environment-specific configurations
-
-### Docker Deployment
-
-```bash
-# Build and start all services
-docker-compose up -d
-
-# View logs
-docker-compose logs -f
-
-# Stop services
-docker-compose down
-```
-
----
-
-## 🎨 Features & Capabilities
-
-### Core Features
-
-- **🎤 AI Voice Interviews**
-  - GPT-4 powered interview questions
-  - Real-time voice analysis
-  - Instant feedback and scoring
-  - Role-specific preparation (SDE, Product, Data)
-
-- **💻 Interactive Code Editor**
-  - 12+ programming languages
-  - Real-time code execution
-  - Syntax highlighting and autocomplete
-  - DSA problem library
-
-- **👥 Group Discussion Rooms**
-  - AI-moderated discussions
-  - Soft skills assessment
-  - Peer learning environment
-  - Leadership presence analysis
-
-- **🎯 AI Job Matcher**
-  - Resume analysis
-  - Skills gap identification
-  - Company compatibility scoring
-  - Personalized recommendations
-
-### Advanced Features
-
-- **📊 Performance Analytics**
-  - Readiness score calculation
-  - Progress tracking
-  - Weakness identification
-  - Improvement suggestions
-
-- **🏆 Gamification**
-  - XP system
-  - Global leaderboard
-  - Achievement badges
-  - Weekly challenges
-
-- **🔒 Enterprise Features**
-  - Team management
-  - Custom interview templates
-  - Advanced analytics
-  - Priority support
-
----
-
-## 🔧 Development Commands
-
-### Client Side (Next.js)
-
-```bash
-# Install dependencies
+cd mobile
 npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
-
-# Run linting
-npm run lint
-
-# Type checking
-npm run type-check
+npx expo start
 ```
 
-### Server Side (Node.js)
+Scan the QR code with Expo Go app on your device.
 
-```bash
-# Install dependencies
-npm install
+🔧 Key API Endpoints
 
-# Start development server
-npm run dev
+Endpoint Method Description
+/api/auth/register POST User registration
+/api/auth/login POST User login
+/api/interview/start POST Start a new interview
+/api/interview/feedback POST Get interview feedback
+/api/interview/history GET Get user's interview history
+/api/interview/save POST Save interview results
 
-# Start production server
-npm start
+📊 Database Schema
 
-# Run tests
-npm test
+Users Collection
 
-# Build TypeScript
-npm run build
+```javascript
+{
+  uid: string,
+  email: string,
+  displayName: string,
+  photoURL: string,
+  createdAt: timestamp,
+  preferences: {
+    experienceLevel: string,
+    targetRole: string
+  }
+}
 ```
 
-### Piston (Code Execution)
+Interviews Collection
 
-```bash
-# Setup Piston with Docker
-sudo ./setup_piston.sh
-
-# Start Piston service
-docker-compose up -d
-
-# View available runtimes
-curl http://localhost:2000/api/v2/runtimes
-
-# Stop Piston
-docker-compose down
+```javascript
+{
+  id: string,
+  userId: string,
+  role: string,
+  experienceLevel: string,
+  questions: array,
+  answers: array,
+  feedback: object,
+  score: number,
+  createdAt: timestamp,
+  duration: number
+}
 ```
 
----
+🎯 Roadmap
 
-## 🐛 Troubleshooting
+· Web platform launch
+· AI voice integration with Vapi
+· Firebase authentication
+· Interview feedback system
+· React Native mobile app (Q3 2026)
+· Cross-platform data sync
+· Advanced analytics dashboard
+· Custom interview question generation
+· Video interview support
+· Enterprise features
 
-### Common Issues
+🤝 Contributing
 
-**1. Port Already in Use**
-```bash
-# Find process using port
-lsof -i :3000
-lsof -i :5000
-
-# Kill process
-kill -9 <PID>
-```
-
-**2. Docker Permission Issues**
-```bash
-# Add user to docker group
-sudo usermod -aG docker $USER
-
-# Restart Docker service
-sudo systemctl restart docker
-```
-
-**3. Node.js Version Issues**
-```bash
-# Check Node.js version
-node --version
-
-# Use correct version (nvm)
-nvm use 18
-nvm install 18
-```
-
-**4. Environment Variable Issues**
-```bash
-# Verify environment files
-cat .env
-cat .env.local
-
-# Check for missing variables
-npm run env-check
-```
-
-### Health Checks
-
-```bash
-# Check all services status
-./start-dev.sh --check
-
-# View logs
-./start-dev.sh --logs
-
-# Restart specific service
-./start-dev.sh --restart client
-./start-dev.sh --restart server
-./start-dev.sh --restart piston
-```
-
----
-
-## 📚 API Documentation
-
-### Authentication Endpoints
-
-- `POST /api/auth/sign-up` - User registration
-- `POST /api/auth/sign-in` - User login
-- `POST /api/auth/logout` - User logout
-
-### Interview Endpoints
-
-- `GET /api/interview` - Get interview sessions
-- `POST /api/interview/start` - Start new interview
-- `POST /api/interview/feedback` - Submit feedback
-
-### Code Execution Endpoints
-
-- `POST /api/codeExecution` - Execute code
-- `GET /api/codeExecution/runtimes` - Get available languages
-
-### Zoom Integration
-
-- `POST /api/zoom/create-meeting` - Create Zoom meeting
-- `GET /api/zoom/signature` - Get meeting signature
-
----
-
-## 🤝 Contributing
+We welcome contributions! Please follow these steps:
 
 1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit changes: `git commit -m 'Add amazing feature'`
-4. Push to branch: `git push origin feature/amazing-feature`
+2. Create a feature branch (git checkout -b feature/AmazingFeature)
+3. Commit your changes (git commit -m 'Add some AmazingFeature')
+4. Push to the branch (git push origin feature/AmazingFeature)
 5. Open a Pull Request
 
----
+Development Guidelines
 
-## 📄 License
+· Follow the existing code style
+· Write meaningful commit messages
+· Add tests for new features
+· Update documentation as needed
 
-This project is licensed under the MIT License - see the [LICENSE](client/LICENSE) file for details.
+🐛 Bug Reports & Feature Requests
 
----
+Please use the GitHub Issues page to report bugs or suggest features.
 
-## 👥 Team
+📄 License
 
-- **Frontend**: Next.js, TypeScript, Tailwind CSS, Shadcn/UI
-- **Backend**: Node.js, Express, TypeScript, Firebase
-- **Infrastructure**: Docker, Docker Compose, Nginx
-- **AI/ML**: OpenAI GPT-4, VAPI, Custom Models
+This project is licensed under the MIT License - see the LICENSE file for details.
 
----
+🙏 Acknowledgments
 
-## 📞 Support
+· Vapi AI for voice agent capabilities
+· Firebase for backend services
+· Next.js for the React framework
+· TailwindCSS for styling
+· React Native for mobile development
 
-For support and questions:
 
-- 📧 Email: support@interactai.com
-- 💬 Discord: [Join our community](https://discord.gg/interactai)
-- 📖 Documentation: [docs.interactai.com](https://docs.interactai.com)
-- 🐛 Issues: [GitHub Issues](https://github.com/piyush-pine/Interactai/issues)
 
----
+⭐ Show Your Support
 
-## 🌟 Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=piyush-pine/Interactai&type=Date)](https://star-history.com/#piyush-pine/Interactai&Date)
-
----
-
-**⭐ If you find this project helpful, please give it a star!**
-
----
-
-*Built with ❤️ by Team Invincibles*
-# interactaiupdated
+If you found this project helpful, please give it a ⭐ on GitHub!
